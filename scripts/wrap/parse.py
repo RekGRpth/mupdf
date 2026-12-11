@@ -271,6 +271,9 @@ def has_refs( tu, type_):
                             if name == 'refs' and type2.spelling == 'int':
                                 ret = 'refs', 32
                                 break
+                            if name == 'refs' and type2.spelling == 'volatile int':
+                                ret = 'refs', 32
+                                break
                             if name == 'storable' and type2.spelling in ('struct fz_storable', 'fz_storable'):
                                 ret = 'storable.refs', 32
                                 break
@@ -300,7 +303,7 @@ def has_refs( tu, type_):
                                     'fz_colorspace',
                                     'fz_image',
                                     ):
-                                return 'key_storable.storable.refs', 32
+                                return 'key_storable.refs', 32
                             elif key == 'pdf_cmap':
                                 return 'storable.refs', 32
                         else:
